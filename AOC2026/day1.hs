@@ -30,15 +30,11 @@ transformP2 xs = product
             . sortOn length
             . group $ sort xs
 
-
--- part 1 entry
-p1 :: IO ()
-p1 = do
+-- entry
+main :: IO ()
+main = do
   input <- readFile "inputs/d1.txt"
-  print $ transformP1 $ toInt $ words input
-
--- part 2 entry
-p2 :: IO ()
-p2 = do
-  input <- readFile "inputs/d1.txt"
-  print $ transformP2 $ toInt $ words input
+  let p1 = transformP1 $ toInt $ words input
+  let p2 = transformP2 $ toInt $ words input
+  putStrLn $ "Part 1: " ++ show p1
+  putStrLn $ "Part 2: " ++ show p2
