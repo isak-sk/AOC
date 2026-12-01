@@ -13,22 +13,24 @@ toInt = map read
 -- taking the longest lists
 -- take 3 heads and product them
 transformP1 :: [Int] -> Int
-transformP1 xs = product
+transformP1 = product
              . map head
              . take 3
              . sortOn (Down . length)
-             . group $ sort xs
+             . group
+             . sort
 
 -- part 2:
 -- same as above just sorting
 -- on length, which goes from smallest
 -- to largest
 transformP2 :: [Int] -> Int
-transformP2 xs = product
+transformP2 = product
             . map head
             . take 3
             . sortOn length
-            . group $ sort xs
+            . group
+            . sort
 
 -- entry
 main :: IO ()
