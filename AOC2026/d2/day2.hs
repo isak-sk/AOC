@@ -1,5 +1,6 @@
 import Data.Maybe (fromMaybe)
-import Data.List (permutations)
+import Data.List (sortOn)
+import Data.Ord (Down(..))
 
 colors :: String
 colors = "roygbv"
@@ -7,14 +8,13 @@ colors = "roygbv"
 getIndex :: Char -> Int
 getIndex c = fromMaybe 0 (lookup c (zip colors [0..]))
 
-maxDistFast :: String -> Int
-maxDistFast xs
-  | null idxs        = 0
-  | all (== 0) idxs  = 6 * n
-  | otherwise        = minimum (filter (/= 0) idxs) + 6 * (n - 1)
-    where
-      idxs = map getIndex xs
-      n    = length xs
+keyOf :: Char -> Int
+keyOf c = case getIndex c of
+  0 -> 6
+  i -> i
+
+maxDist :: String -> Int
+maxDist xs = walk (sortOn (Down . keyOf) xs) 0
 
 walk :: String -> Int -> Int
 walk []     _    = 0
@@ -31,6 +31,6 @@ main :: IO ()
 main = do
   content <- readFile "inputs/d2.txt"
   let p1 = parse $ filter (/= '\n') content
-  let p2 = maxDistFast $ filter (/= '\n') content
+  let p2 = maxDist $ filter (/= '\n') content
   putStrLn $ "part 1: " ++ show p1
   putStrLn $ "part 2: " ++ show p2

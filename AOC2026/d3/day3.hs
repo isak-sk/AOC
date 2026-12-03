@@ -20,7 +20,6 @@ countSquares pts = length
     s = Set.fromList pts
     ps = Set.toList s
 
-
 countSquaresRotated :: [(Int, Int)] -> Int
 countSquaresRotated pts = length (filter isSquare pairs) `div` 4
   where
@@ -34,7 +33,6 @@ countSquaresRotated pts = length (filter isSquare pairs) `div` 4
           c3 = (x2 - dy, y2 + dx)
           c4 = (x1 - dy, y1 + dx)
       in Set.member c3 s && Set.member c4 s
-
 
 main :: IO ()
 main = do
