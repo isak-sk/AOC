@@ -10,7 +10,7 @@ fn main() {
         .collect();
     numbers.sort();
 
-    let mut groups: Vec<Vec<i32>> = numbers
+    let groups: Vec<Vec<i32>> = numbers
         .chunk_by(|a, b| a == b)
         .map(|group| group.to_vec())
         .collect();
