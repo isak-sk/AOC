@@ -96,8 +96,8 @@ exploreAll bts = go [0]
 -- entry
 main :: IO ()
 main = do
-  content <- readFile "../inputs/d5.txt"
-  let p1 = sum $ reachable $ map parseButton $ stripContent content
-  let p2 = sum $ exploreAll $ map parseButton $ stripContent content
+  content <- stripContent <$> readFile "../inputs/d5.txt"
+  let p1 = sum $ reachable $ map parseButton content
+  let p2 = sum $ exploreAll $ map parseButton content
   putStrLn $ "Part 1: " ++ show p1
   putStrLn $ "Part 2: " ++ show p2
