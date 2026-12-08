@@ -1,5 +1,5 @@
 type Seed    = String
-type Start   = Int
+type Start   = Integer
 type Length  = Int
 
 data Password = Password
@@ -17,22 +17,32 @@ parseRow s = Password {seed = stsd, start = read st, len = read lt}
     (_,_:st) = break (==':') (s !! 1)
     (_,_:lt) = break (==':') (s !! 2)
 
+charAt :: String -> Integer -> Char
+charAt seed p
+  | p <= toInteger (length seed) = seed !! fromInteger (p - 1)
+  | otherwise = charAt seed previous
+  where
+    m = toInteger (length seed)
+    n = findBlock m p
+    oldLen = m + n * (n - 1) `div` 2
+    previous = 2 * n - 1 - (p - oldLen - 1)
+
+    findBlock :: Integer -> Integer -> Integer
+    findBlock m p = search 1
+      where
+        search n
+          | m + n * (n + 1) `div` 2 >= p = n
+          | otherwise = search (n + 1)
+
 buildPw :: Password -> String
 buildPw Password {seed = se, start = st, len = ln } =
-  takeAt (go se 1) st ln
-  where
-    go s acc | length s > st + ln = s
-    go s acc = go newS (acc + 1)
-      where
-        newS = s ++ reverse ((take acc) (drop (acc - 1) s))
-
-    takeAt :: String -> Int -> Int -> String
-    takeAt s sta ind = take ind $ drop (sta - 1) s
+  [charAt se (st + offset) | offset <- [0.. toInteger ln - 1]]
 
 main :: IO ()
 main = do
-  content <- lines <$> readFile "exd8.txt"
+  content <- lines <$> readFile "../inputs/d8.txt"
   let parsed = parseRow content
   let p1     = buildPw parsed
-  let p2     = parsed { start = start parsed + 100000000000000 }
+  let p2     = buildPw parsed { start = start parsed + 100000000000000 }
   putStrLn $ "Part 1: " ++ show p1
+  putStrLn $ "Part 2: " ++ show p2
