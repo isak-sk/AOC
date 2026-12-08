@@ -32,8 +32,7 @@ buildPw Password {seed = se, start = st, len = ln } =
 main :: IO ()
 main = do
   content <- lines <$> readFile "exd8.txt"
-  print content
   let parsed = parseRow content
-  let pw     = buildPw parsed
-  print pw
-  print parsed
+  let p1     = buildPw parsed
+  let p2     = parsed { start = start parsed + 100000000000000 }
+  putStrLn $ "Part 1: " ++ show p1
